@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16212b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waypoint OS">
+<title>Waypoint OS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div>
+    <p class="eyebrow">Movement Intelligence</p>
+    <h1>Waypoint OS</h1>
+    <p class="subtitle">Capture what emerges while moving through space — drives, walks, returns, commutes, and transitions.</p>
+  </div>
+  <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="capture">Capture</button>
+  <button class="tab" data-tab="log">Log</button>
+  <button class="tab" data-tab="patterns">Patterns</button>
+  <button class="tab" data-tab="data">Data</button>
+</nav>
+
+<main>
+<section id="capture" class="panel active">
+  <div class="metrics">
+    <div class="metric card"><span id="entryCount">0</span><small>Entries</small></div>
+    <div class="metric card"><span id="todayCount">0</span><small>Today</small></div>
+    <div class="metric card"><span id="driveCount">0</span><small>Drives</small></div>
+  </div>
+
+  <div class="card">
+    <h2>Quick Waypoint</h2>
+    <p class="muted">Use this before, during a safe stop, or after movement. Voice-to-text friendly.</p>
+
+    <div class="stack">
+      <input id="title" placeholder="Title, e.g., Return from Lake Norman">
+
+      <div class="two">
+        <div>
+          <label for="entryDate">Date</label>
+          <input id="entryDate" class="date-input" type="date">
+        </div>
+        <div>
+          <label for="entryTime">Time</label>
+          <input id="entryTime" class="time-input" type="time">
+        </div>
+      </div>
+
+      <div class="two">
+        <select id="mode">
+          <option>Driving</option>
+          <option>Walking</option>
+          <option>Exercise Transit</option>
+          <option>Road Trip</option>
+          <option>Commute</option>
+          <option>Return Trip</option>
+          <option>Flight</option>
+          <option>Transit</option>
+          <option>Other Movement</option>
+        </select>
+        <select id="phase">
+          <option>Before</option>
+          <option selected>During / Safe Stop</option>
+          <option>After</option>
+          <option>Return</option>
+        </select>
+      </div>
+
+      <input id="route" placeholder="Route / place, e.g., I-85 N, Eastway → home">
+      <input id="duration" placeholder="Estimated duration, e.g., 35 min, 2 hours">
+
+      <div class="section-mini">State</div>
+      <div class="pill-grid">
+        <button class="choice" data-group="energy" data-value="Low">Low energy</button>
+        <button class="choice active" data-group="energy" data-value="Steady">Steady</button>
+        <button class="choice" data-group="energy" data-value="High">High</button>
+        <button class="choice" data-group="clarity" data-value="Foggy">Foggy</button>
+        <button class="choice active" data-group="clarity" data-value="Clear">Clear</button>
+        <button class="choice" data-group="clarity" data-value="Insightful">Insightful</button>
+      </div>
+
+      <div class="section-mini">Environment</div>
+      <div class="two">
+        <select id="sunlight">
+          <option>Sunlight</option>
+          <option>Dawn</option>
+          <option>Bright sun</option>
+          <option>Cloudy</option>
+          <option>Dusk</option>
+          <option>Dark</option>
+        </select>
+        <select id="traffic">
+          <option>Light traffic</option>
+          <option>Moderate traffic</option>
+          <option>Heavy traffic</option>
+          <option>Stopped traffic</option>
+          <option>Not applicable</option>
+        </select>
+      </div>
+
+      <div class="two">
+        <select id="sound">
+          <option>Silence</option>
+          <option>Music</option>
+          <option>Podcast</option>
+          <option>Phone call</option>
+          <option>Voice note</option>
+          <option>Ambient</option>
+        </select>
+        <select id="body">
+          <option>Relaxed body</option>
+          <option>Activated body</option>
+          <option>Tense body</option>
+          <option>Tired body</option>
+          <option>Post-exercise</option>
+          <option>Hungry</option>
+        </select>
+      </div>
+
+      <textarea id="surfaced" placeholder="What surfaced?"></textarea>
+      <textarea id="realization" placeholder="Realization / pattern / decision"></textarea>
+      <input id="themes" placeholder="Themes, comma separated: archetype, exercise, family, work">
+      <button id="saveBtn" class="primary">Save Waypoint</button>
+    </div>
+  </div>
+</section>
+
+<section id="log" class="panel">
+  <div class="card sticky-card">
+    <div class="row">
+      <h2>Waypoint Log</h2>
+      <input id="search" class="search" placeholder="Search">
+    </div>
+  </div>
+  <div id="entryList" class="list"></div>
+</section>
+
+<section id="patterns" class="panel">
+  <div class="card">
+    <h2>Emergence Patterns</h2>
+    <p class="muted">A simple view of what repeatedly surfaces during movement.</p>
+  </div>
+  <div class="card">
+    <h2>Top Themes</h2>
+    <div id="themeList" class="chip-list"></div>
+  </div>
+  <div class="card">
+    <h2>Movement Modes</h2>
+    <div id="modeList" class="chip-list"></div>
+  </div>
+  <div class="card">
+    <h2>Most Recent Realizations</h2>
+    <div id="recentRealizations" class="list"></div>
+  </div>
+</section>
+
+<section id="data" class="panel">
+  <div class="card">
+    <h2>Import / Export</h2>
+    <p class="muted">Data is stored locally on this device. Export often before changing phones or clearing browser data.</p>
+    <div class="button-grid">
+      <button id="exportBtn" class="primary">Export JSON</button>
+      <label for="importFile" class="ghost file-label">Import JSON</label>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button id="copyBtn" class="ghost">Copy Summary</button>
+      <button id="resetBtn" class="danger">Reset</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Safety Note</h2>
+    <p class="muted">Capture while parked or after movement. Use voice dictation only when it is safe and legal.</p>
+  </div>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
